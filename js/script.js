@@ -10,7 +10,7 @@ function startTerminal() {
         ru: {
             "page.title": "Портфолио Терминал Артёма Осепян",
             "page.description": "Интерактивный терминал-портфолио, имитирует работу командной строки с набором пользовательских команд для навигации.",
-            "welcome.greeting": "Добро пожаловать на мой сайт портфолио. (Версия 1.2.1)",
+            "welcome.greeting": "Добро пожаловать на мой сайт портфолио. (Версия 1.2.2)",
             "welcome.source": "Исходный код этого проекта можно посмотреть в репозитории на",
             "welcome.blog": "Чтобы открыть мой блог, введите",
             "welcome.help": "Чтобы посмотреть список доступных команд, введите",
@@ -34,20 +34,21 @@ function startTerminal() {
             "commandNotFound": "Команда не найдена",
             "contacts.title": "Контакты",
             "projects.title": "Вот некоторые из моих проектов",
+            "projects.gitnotes.description": "Плагин для KOReader: синхронизирует Markdown-заметки из GitHub на электронную книгу, с рабочими вики-ссылками и картинками (Lua)",
             "projects.claudeStarred.description": "Закладки для сессий Claude Code: отмеченные сессии не удаляются автоматической очисткой и открываются из компактного дерева в терминале (Go)",
             "projects.pintArtisan.description": "Запуск Laravel Pint через Artisan командой php artisan pint со всеми аргументами и флагами (PHP / Laravel)",
             "projects.larabuilder.description": "Пакет для программного изменения PHP-классов в Laravel-проектах: свойства, методы, импорты, трейты (PHP / Laravel)",
             "projects.projectCreate.description": "Создание нового Laravel-проекта одной командой: окружение полностью в Docker, локально нужны только Docker и cURL (Shell / Docker)",
             "about.greeting": "Привет! Меня зовут Артём Осепян!",
-            "about.role": "Я <b>backend-разработчик</b>, контрибьютор Laravel и open-source пакетов.",
-            "about.experience": "Имею большой опыт создания веб-приложений и серверной логики. Постоянно осваиваю новые подходы и технологии.",
+            "about.role": "Я <b>backend-разработчик</b>: создаю веб-приложения и backend-сервисы на PHP и Laravel.",
+            "about.contributions": "Контрибьютор Laravel и один из основных контрибьюторов нескольких open-source пакетов Ronas IT.",
             "language.en": "Английский",
             "language.ru": "Русский",
         },
         en: {
             "page.title": "Portfolio Terminal of Artyom Osepyan",
             "page.description": "An interactive terminal-style portfolio that simulates a command-line interface with custom navigation commands.",
-            "welcome.greeting": "Welcome to my portfolio website. (Version 1.2.1)",
+            "welcome.greeting": "Welcome to my portfolio website. (Version 1.2.2)",
             "welcome.source": "The source code for this project is available in the repository on",
             "welcome.blog": "To open my blog, type",
             "welcome.help": "For a list of available commands, type",
@@ -71,13 +72,14 @@ function startTerminal() {
             "commandNotFound": "Command not found",
             "contacts.title": "Contacts",
             "projects.title": "Featured projects",
+            "projects.gitnotes.description": "KOReader plugin that syncs Markdown notes from GitHub to an e-reader, with working wikilinks and images (Lua)",
             "projects.claudeStarred.description": "Bookmarks for Claude Code sessions: starred sessions survive automatic cleanup and open from a small tree in the terminal (Go)",
             "projects.pintArtisan.description": "Run Laravel Pint via Artisan with php artisan pint, supporting all its arguments and flags (PHP / Laravel)",
             "projects.larabuilder.description": "A package for programmatically modifying PHP classes in Laravel projects: properties, methods, imports, traits (PHP / Laravel)",
             "projects.projectCreate.description": "Create a new Laravel project with a single command: a fully Dockerized environment that needs only Docker and cURL locally (Shell / Docker)",
             "about.greeting": "Hi! My name is Artyom Osepyan!",
-            "about.role": "I am a <b>backend developer</b> and a contributor to Laravel and open-source packages.",
-            "about.experience": "I have extensive experience building web applications and server-side logic. I keep learning new approaches and technologies.",
+            "about.role": "I am a <b>backend developer</b> with experience in building web applications and backend services with PHP and Laravel.",
+            "about.contributions": "I contribute to Laravel and I'm one of the main contributors to several of Ronas IT's open-source packages.",
             "language.en": "English",
             "language.ru": "Russian",
         },
@@ -96,6 +98,7 @@ function startTerminal() {
     const blogUrl = "https://artengin.github.io/blog/";
 
     const projectList = [
+        {key: "gitnotes", name: "gitnotes.koplugin", url: "https://github.com/artengin/gitnotes.koplugin"},
         {key: "claudeStarred", name: "claude-starred", url: "https://github.com/artengin/claude-starred"},
         {key: "pintArtisan", name: "laravel-pint-artisan", url: "https://github.com/artengin/laravel-pint-artisan"},
         {key: "larabuilder", name: "larabuilder", url: "https://github.com/RonasIT/larabuilder"},
@@ -377,7 +380,7 @@ function startTerminal() {
         ${commandHistory('about')}
         <p>${t("about.greeting")}</p>
         <p>${t("about.role")}</p>
-        <p>${t("about.experience")}</p>
+        <p>${t("about.contributions")}</p>
         `;
        terminal.appendChild(about);
     }
